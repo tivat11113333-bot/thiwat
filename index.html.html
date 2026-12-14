@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>F.HYPER BOT.COM - นาย ทิวัตถ์ เกื้อกูลประภา</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&family=Prompt:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==================== RESET & 16:9 VIEWPORT STAGE ==================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background-color: #05010a;
+      font-family: 'Kanit', sans-serif;
+      color: #ffffff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #presentation-stage {
+      position: relative;
+      width: min(100vw, calc(100vh * 16 / 9));
+      height: min(100vh, calc(100vw * 9 / 16));
+      aspect-ratio: 16 / 9;
+      container-type: inline-size;
+      background-color: #080112;
+      overflow: hidden;
+      box-shadow: 0 25px 80px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(168, 85, 247, 0.25);
+    }
+
+    /* Ambient Neon Radial Glows */
+    .ambient-glow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(168, 85, 247, 0.24) 0%, transparent 45%),
+        radial-gradient(circle at 82% 28%, rgba(139, 92, 246, 0.22) 0%, transparent 46%),
+        radial-gradient(circle at 55% 88%, rgba(217, 70, 239, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 12% 72%, rgba(59, 130, 246, 0.14) 0%, transparent 40%);
+    }
+
+    /* ==================== TOP NAVBAR ==================== */
+    .top-navbar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 12.5%;
+      padding: 0 4.2cqw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 40;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 0.9cqw;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .navbar-logo-wrap {
+      width: 4.5cqw;
+      height: 4.5cqw;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      mix-blend-mode: screen;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .navbar-logo-wrap img {
+      width: 108%;
+      height: 108%;
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 1.55cqw;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(168, 85, 247, 0.45);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6.2cqw;
+      margin-left: -2cqw;
+    }
+
+    .nav-btn {
+      position: relative;
+      background: transparent;
+      border: none;
+      color: #f3e8ff;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.5cqw;
+      font-weight: 400;
+      cursor: pointer;
+      padding: 0.5cqw 1cqw;
+      border-radius: 999px;
+      overflow: hidden;
+      transition: color 0.2s ease, transform 0.15s cubic-bezier(0.22, 1, 0.36, 1), text-shadow 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: #ffffff;
+      text-shadow: 0 0 14px rgba(217, 70, 239, 0.95);
+    }
+
+    .nav-btn.active {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .nav-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0.12cqw;
+      left: 20%;
+      width: 60%;
+      height: 0.22cqw;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb, #d946ef);
+      box-shadow: 0 0 10px #d946ef;
+    }
+
+    /* Top-Right White Capsule with Sound Toggle & @ Icon */
+    .sfx-capsule {
+      position: relative;
+      width: 9.8cqw;
+      height: 2.25cqw;
+      background: #ffffff;
+      border-radius: 999px;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 0.35cqw 0 0.95cqw;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .sfx-capsule:hover {
+      box-shadow: 0 0 18px rgba(217, 70, 239, 0.7);
+    }
+
+    .sfx-label {
+      font-size: 0.88cqw;
+      font-weight: 700;
+      color: #1e1b4b;
+      letter-spacing: 0.03em;
+    }
+
+    .sfx-icon-circle {
+      width: 1.65cqw;
+      height: 1.65cqw;
+      border-radius: 50%;
+      background: #140824;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.95cqw;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    /* ==================== SLIDES & ENTRANCE ANIMATIONS ==================== */
+    .slide-page {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: none;
+      z-index: 10;
+    }
+
+    .slide-page.active {
+      display: block;
+    }
+
+    @keyframes slideFromLeft {
+      0% { opacity: 0; transform: translateX(-3.5cqw); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromRight {
+      0% { opacity: 0; transform: translateX(3.5cqw); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromBottom {
+      0% { opacity: 0; transform: translateY(2.8cqw); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideFromTop {
+      0% { opacity: 0; transform: translateY(-2.8cqw); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes zoomInSmooth {
+      0% { opacity: 0; transform: scale(0.86); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    .slide-page.active .anim-left {
+      animation: slideFromLeft 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-page.active .anim-right {
+      animation: slideFromRight 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-page.active .anim-bottom {
+      animation: slideFromBottom 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-page.active .anim-top {
+      animation: slideFromTop 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .slide-page.active .anim-zoom {
+      animation: zoomInSmooth 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .d-1 { animation-delay: 0.05s !important; }
+    .d-2 { animation-delay: 0.16s !important; }
+    .d-3 { animation-delay: 0.28s !important; }
+    .d-4 { animation-delay: 0.40s !important; }
+    .d-5 { animation-delay: 0.52s !important; }
+
+    /* ==================== TACTILE BUTTONS & RIPPLE ==================== */
+    .tactile-btn {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .tactile-btn:hover {
+      filter: brightness(1.1);
+      transform: translateY(-0.12cqw) scale(1.02);
+    }
+
+    .tactile-btn:active,
+    .tactile-btn.is-pressed {
+      transform: translateY(0.18cqw) scale(0.93) !important;
+      filter: brightness(0.95);
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.55);
+      transform: scale(0);
+      animation: rippleAnim 0.52s ease-out forwards;
+      pointer-events: none;
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
+    /* White Pill CTA Container */
+    .white-pill-cta {
+      background: #ffffff;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.55cqw 0.65cqw 0.55cqw 2.1cqw;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+
+    .white-pill-text {
+      color: #1a102b;
+      font-size: 1.35cqw;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .gradient-pill-btn {
+      background: linear-gradient(90deg, #1d70f5 0%, #8b3dff 55%, #d926ef 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      font-family: 'Kanit', sans-serif;
+      font-size: 1.35cqw;
+      font-weight: 500;
+      padding: 0.65cqw 2.4cqw;
+      box-shadow: 0 4px 18px rgba(147, 51, 234, 0.5);
+    }
+
+    .play-circle-btn {
+      width: 3.15cqw;
+      height: 3.15cqw;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 55%, #d946ef 100%);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 16px rgba(168, 85, 247, 0.5);
+    }
+
+    /* ==================== SHARED FOOTER & PAGE BADGE ==================== */
+    .footer-caption {
+      position: absolute;
+      left: 8.8%;
+      bottom: 6.2%;
+      font-size: 1.3cqw;
+      font-weight: 400;
+      color: #e9d5ff;
+      opacity: 0.9;
+      z-index: 20;
+    }
+
+    .page-indicator {
+      position: absolute;
+      right: 5.5%;
+      bottom: 5.2%;
+      display: flex;
+      align-items: center;
+      gap: 0.85cqw;
+      z-index: 25;
+    }
+
+    .page-indicator-label {
+      font-size: 1.3cqw;
+      color: #f3e8ff;
+    }
+
+    .page-number-box {
+      width: 3.15cqw;
+      height: 3.15cqw;
+      border-radius: 0.7cqw;
+      padding: 0.16cqw;
+      background: linear-gradient(135deg, #2563eb, #9333ea, #d946ef);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .page-number-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 0.56cqw;
+      background: #0a0317;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35cqw;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    /* ==================== HARDCODED IMAGE FRAMES ==================== */
+    .photo-frame-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #0a0317;
+    }
+
+    .photo-frame-inner img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* Slide 1: Concentric Double Circular Ring */
+    .slide1-ring-outer {
+      width: 31.2cqw;
+      height: 31.2cqw;
+      border-radius: 50%;
+      padding: 0.2cqw;
+      background: linear-gradient(135deg, #38bdf8 0%, #9333ea 52%, #e879f9 100%);
+      box-shadow: 0 0 36px rgba(147, 51, 234, 0.35);
+    }
+    .slide1-ring-gap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #080112;
+      padding: 1.15cqw;
+    }
+    .slide1-ring-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      padding: 0.35cqw;
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 52%, #e879f9 100%);
+    }
+    .slide1-portrait-box {
+      border-radius: 50%;
+    }
+    .slide1-portrait-box img {
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Slide 2: Vertical Oval Frame with Blue-to-Magenta Gradient Border */
+    .slide2-oval-frame {
+      width: 23.0cqw;
+      height: 31.6cqw;
+      border-radius: 50%;
+      padding: 1.15cqw;
+      background: linear-gradient(180deg, #d946ef 0%, #9333ea 52%, #1d4ed8 100%);
+      box-shadow: 0 0 36px rgba(168, 85, 247, 0.38);
+    }
+    .slide2-robot-box {
+      border-radius: 50%;
+    }
+    .slide2-robot-box img {
+      object-fit: cover;
+      object-position: center 52%;
+    }
+
+    /* Slide 3: School Crest + Twin Horizontal Ovals */
+    .slide3-crest-box {
+      width: 19.6cqw;
+      height: 19.6cqw;
+      mix-blend-mode: screen;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .slide3-crest-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .slide3-oval-frame {
+      width: 22.3cqw;
+      height: 14.2cqw;
+      border-radius: 50%;
+      padding: 0.22cqw;
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 52%, #d946ef 100%);
+      box-shadow: 0 0 24px rgba(147, 51, 234, 0.35);
+    }
+    .slide3-oval-gap {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #080112;
+      padding: 0.52cqw;
+    }
+    .slide3-oval-box {
+      border-radius: 50%;
+    }
+
+    /* Slide 4: Top-Left Digital Ministry Certificate + Bottom-Right Framed Royal Trophy Photo */
+    .slide4-cert-box {
+      width: 38.4cqw;
+      height: 18.4cqw;
+      border-radius: 1.05cqw;
+      overflow: hidden;
+      background: #ffffff;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+    }
+    .slide4-cert-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .slide4-stage-frame {
+      width: 39.2cqw;
+      height: 20.6cqw;
+      border-radius: 1.3cqw;
+      padding: 0.22cqw;
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 52%, #d946ef 100%);
+      box-shadow: 0 0 32px rgba(147, 51, 234, 0.38);
+    }
+    .slide4-stage-gap {
+      width: 100%;
+      height: 100%;
+      border-radius: 1.15cqw;
+      background: #080112;
+      padding: 0.95cqw 1.05cqw;
+    }
+    .slide4-stage-box {
+      border-radius: 0.8cqw;
+    }
+
+    /* Slide 5: Bottom-Left Framed NRCT Certificate + Top-Right Pill-Left 2nd Runner-Up Photo */
+    .slide5-cert-frame {
+      width: 29.4cqw;
+      height: 21.0cqw;
+      border-radius: 1.1cqw;
+      padding: 0.22cqw;
+      background: linear-gradient(135deg, #2563eb 0%, #9333ea 52%, #d946ef 100%);
+      box-shadow: 0 0 28px rgba(147, 51, 234, 0.35);
+    }
+    .slide5-cert-gap {
+      width: 100%;
+      height: 100%;
+      border-radius: 0.95cqw;
+      background: #080112;
+      padding: 0.62cqw;
+    }
+    .slide5-cert-box {
+      border-radius: 0.62cqw;
+    }
+
+    .slide5-trophy-box {
+      width: 48.5cqw;
+      height: 21.1cqw;
+      border-radius: 90px 0 0 90px;
+      overflow: hidden;
+      box-shadow: -8px 0 32px rgba(168, 85, 247, 0.3);
+      background: #0a0317;
+    }
+    .slide5-trophy-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+    }
+
+    /* Slide 6: Left Full-Height Vertical Gradient Pillar + Giant F.HYPER BOT Emblem */
+    .slide6-pillar {
+      position: absolute;
+      left: 5.5cqw;
+      top: 0;
+      width: 32.1cqw;
+      height: 36cqw;
+      background: linear-gradient(90deg, #1d70f5 0%, #7c3aed 52%, #d946ef 100%);
+      z-index: 12;
+      pointer-events: none;
+    }
+
+    .slide6-emblem-box {
+      width: 39.5cqw;
+      height: 39.5cqw;
+      border-radius: 50%;
+      overflow: hidden;
+      filter: drop-shadow(0 16px 38px rgba(0, 0, 0, 0.78));
+    }
+    .slide6-emblem-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* ==================== TYPOGRAPHY & SPECIFIC ELEMENTS ==================== */
+    .hero-name {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 5.6cqw;
+      line-height: 1.12;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .neon-dash-pill {
+      width: 7.4cqw;
+      height: 1.45cqw;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #2563eb 0%, #8b5cf6 52%, #d946ef 100%);
+      box-shadow: 0 0 18px rgba(147, 51, 234, 0.7);
+    }
+
+    .neon-dash-dot {
+      width: 1.45cqw;
+      height: 1.45cqw;
+      border-radius: 50%;
+      background: #a855f7;
+      box-shadow: 0 0 14px rgba(168, 85, 247, 0.85);
+    }
+
+    .section-big-title {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 800;
+      font-size: 4.55cqw;
+      line-height: 1.14;
+      color: #ffffff;
+    }
+
+    .col-heading {
+      font-family: 'Prompt', sans-serif;
+      font-weight: 700;
+      font-size: 1.85cqw;
+      color: #ffffff;
+      margin-bottom: 0.75cqw;
+    }
+
+    .info-list {
+      list-style: none;
+      font-size: 1.24cqw;
+      line-height: 1.72;
+      color: #f3e8ff;
+      font-weight: 300;
+    }
+
+    .info-list strong {
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .bullet-list {
+      list-style: none;
+      font-size: 1.24cqw;
+      line-height: 1.72;
+      color: #f3e8ff;
+      font-weight: 300;
+    }
+
+    .bullet-list li {
+      position: relative;
+      padding-left: 1.15cqw;
+    }
+
+    .bullet-list li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .tw-caret::after {
+      content: '|';
+      color: #d946ef;
+      margin-left: 0.1cqw;
+      animation: caretBlink 0.55s infinite;
+    }
+
+    @keyframes caretBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main id="presentation-stage">
+    <!-- Ambient Neon Background Glows -->
+    <div class="ambient-glow"></div>
+
+    <!-- ==================== TOP NAVBAR ==================== -->
+    <header class="top-navbar">
+      <!-- Brand Logo + Domain (Hidden on Page 6 per original design) -->
+      <div id="nav-brand-group" class="brand-group">
+        <div class="navbar-logo-wrap">
+          <img src="1000064960.png" alt="F.HYPER BOT Logo" />
+        </div>
+        <span class="brand-title">F.HYPER BOT.COM</span>
+      </div>
+
+      <!-- Navigation Menu -->
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <button id="nav-home" class="nav-btn tactile-btn active" type="button">Home</button>
+        <button id="nav-about" class="nav-btn tactile-btn" type="button">About</button>
+        <button id="nav-contact" class="nav-btn tactile-btn" type="button">Contact</button>
+      </nav>
+
+      <!-- Top-Right White Capsule (SFX Toggle + @ Icon) -->
+      <button id="sfx-toggle-btn" class="sfx-capsule tactile-btn" type="button" title="เปิด/ปิดเสียงเอฟเฟกต์">
+        <span id="sfx-status-text" class="sfx-label">SFX ON</span>
+        <span class="sfx-icon-circle">@</span>
+      </button>
+    </header>
+
+    <!-- ==================== PAGE 1 (หน้า 1 - HOME) ==================== -->
+    <section class="slide-page active" id="page-1" data-page="1">
+      <!-- Left Content -->
+      <div style="position: absolute; left: 8.6%; top: 23.5%; width: 53%; z-index: 20;">
+        <div class="anim-left d-1" style="display: flex; align-items: center; gap: 1.5cqw;">
+          <h1 class="hero-name tw-target" data-text="นาย ทิวัตถ์">นาย ทิวัตถ์</h1>
+          <div style="display: flex; align-items: center; gap: 0.75cqw; margin-top: 0.6cqw;">
+            <span class="neon-dash-pill"></span>
+            <span class="neon-dash-dot"></span>
+          </div>
+        </div>
+        <h1 class="hero-name anim-left d-2 tw-target" data-text="เกื้อกูลประภา" style="margin-top: -0.2cqw;">เกื้อกูลประภา</h1>
+
+        <p class="anim-left d-3 tw-target"
+           data-text="ปัจจุบันอายุ 18 ปี ผมอาศัยอยู่ที่บ้านใหม่ยอดคีรี เป็นที่อยู่ของผมตั้งแต่เด็กๆ ผมชอบเล่นรถบังคับ และเขียนโปรแกรม"
+           style="margin-top: 1.7cqw; font-size: 1.38cqw; line-height: 1.62; color: #f3e8ff; font-weight: 300; max-width: 47cqw;">
+          ปัจจุบันอายุ 18 ปี ผมอาศัยอยู่ที่บ้านใหม่ยอดคีรี เป็นที่อยู่ของผมตั้งแต่เด็กๆ ผมชอบเล่นรถบังคับ และเขียนโปรแกรม
+        </p>
+
+        <!-- White Pill CTA -->
+        <div class="anim-bottom d-4" style="margin-top: 2.35cqw;">
+          <div class="white-pill-cta" style="gap: 2.3cqw;">
+            <span class="white-pill-text">นำเสนอโดย : ทิวัตถ์ เกื้อกูลประภา</span>
+            <button class="gradient-pill-btn tactile-btn" type="button" data-goto="2">เริ่มต้นกันเลย</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Double-Ring Circular Portrait Frame -->
+      <div class="anim-zoom d-2" style="position: absolute; left: 63.1%; top: 24.5%; z-index: 15;">
+        <div class="slide1-ring-outer">
+          <div class="slide1-ring-gap">
+            <div class="slide1-ring-inner">
+              <div class="photo-frame-inner slide1-portrait-box">
+                <img src="1000065145.jpg" alt="นาย ทิวัตถ์ เกื้อกูลประภา" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-caption anim-bottom d-5">นำเสนอเกี่ยวกับตัวผมเอง</div>
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">1</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2 (หน้า 2 - CONTACT & ข้อมูลส่วนตัว) ==================== -->
+    <section class="slide-page" id="page-2" data-page="2">
+      <!-- Top Heading -->
+      <div style="position: absolute; left: 13.4%; top: 16.2%; z-index: 20;">
+        <h2 class="section-big-title anim-left d-1 tw-target" data-text="ยินดีต้อนรับ">ยินดีต้อนรับ</h2>
+        <h2 class="section-big-title anim-left d-2 tw-target" data-text="เข้าสู่ตัวฉัน">เข้าสู่ตัวฉัน</h2>
+      </div>
+
+      <!-- 3 Columns -->
+      <div style="position: absolute; left: 13.4%; top: 41.2%; width: 60.5%; display: grid; grid-template-columns: 1.05fr 1.15fr 0.85fr; gap: 1.8cqw; z-index: 20;">
+        <!-- Col 1 -->
+        <div class="anim-bottom d-2">
+          <h3 class="col-heading tw-target" data-text="1.ข้อมูลส่วนตัว">1.ข้อมูลส่วนตัว</h3>
+          <ul class="info-list">
+            <li class="tw-target" data-text="ชื่อ - สกุล : นายทิวัตถ์ เกื้อกูลประภา"><strong>ชื่อ - สกุล</strong> : นายทิวัตถ์ เกื้อกูลประภา</li>
+            <li class="tw-target" data-text="ชื่อเล่น : แมงโก้"><strong>ชื่อเล่น</strong> : แมงโก้</li>
+            <li class="tw-target" data-text="วัน-เดือน-ปีเกิด : 21 กันยายน 2551"><strong>วัน-เดือน-ปีเกิด</strong> : 21 กันยายน 2551</li>
+            <li class="tw-target" data-text="อายุ : 18 ปี"><strong>อายุ</strong> : 18 ปี</li>
+            <li class="tw-target" data-text="ติดต่อ : 0930622589"><strong>ติดต่อ</strong> : 0930622589</li>
+            <li class="tw-target" data-text="อาชีพ : นักธุรกิจ 1000ล้าน"><strong>อาชีพ</strong> : นักธุรกิจ 1000ล้าน</li>
+          </ul>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="anim-bottom d-3">
+          <h3 class="col-heading tw-target" data-text="2.ทักษะ/ความสามารถ">2.ทักษะ/ความสามารถ</h3>
+          <ul class="bullet-list">
+            <li class="tw-target" data-text="ความเป็นผู้นำ กล้าตัดสินใจ">ความเป็นผู้นำ กล้าตัดสินใจ</li>
+            <li class="tw-target" data-text="ทำงานร่วมกับผู้อื่นได้ดีมาก">ทำงานร่วมกับผู้อื่นได้ดีมาก</li>
+            <li class="tw-target" data-text="แก้ปัญหาเฉพาะหน้างานขณะแข่งขันได้ดี">แก้ปัญหาเฉพาะหน้างานขณะแข่งขันได้ดี</li>
+            <li class="tw-target" data-text="แก้โปรแกรมควบคุมหุ่นยนต์ในArduino">แก้โปรแกรมควบคุมหุ่นยนต์ในArduino</li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="anim-bottom d-4">
+          <h3 class="col-heading tw-target" data-text="3.งานอดิเรก">3.งานอดิเรก</h3>
+          <ul class="bullet-list">
+            <li class="tw-target" data-text="ฟังเพลง">ฟังเพลง</li>
+            <li class="tw-target" data-text="ซ้อมหุ่นยนต์">ซ้อมหุ่นยนต์</li>
+            <li class="tw-target" data-text="ท่องเที่ยว">ท่องเที่ยว</li>
+            <li class="tw-target" data-text="อ่านหนังสือ">อ่านหนังสือ</li>
+            <li class="tw-target" data-text="เรียนArduino">เรียนArduino</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Buttons: หน้าถัดไป + Play Icon -->
+      <div class="anim-bottom d-5" style="position: absolute; left: 13.4%; top: 76.8%; display: flex; align-items: center; gap: 1.1cqw; z-index: 25;">
+        <button class="gradient-pill-btn tactile-btn" type="button" data-goto="3" style="padding: 0.62cqw 3.1cqw;">หน้าถัดไป</button>
+        <button class="play-circle-btn tactile-btn" type="button" data-goto="3" aria-label="ถัดไป">
+          <svg width="44%" height="44%" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 0.14cqw;">
+            <polygon points="6,4 20,12 6,20"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Right Vertical Oval Robot Frame -->
+      <div class="anim-right d-2" style="position: absolute; left: 76.0%; top: 22.5%; z-index: 15;">
+        <div class="slide2-oval-frame">
+          <div class="photo-frame-inner slide2-robot-box">
+            <img src="1000064955.png" alt="หุ่นยนต์แข่งขัน" />
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-caption anim-bottom d-5" style="left: 4.3%;">นำเสนอเกี่ยวกับตัวผมเอง</div>
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">2</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3 (หน้า 3 - ABOUT: ประวัติการศึกษา) ==================== -->
+    <section class="slide-page" id="page-3" data-page="3">
+      <!-- Top-Left School Crest -->
+      <div class="anim-zoom d-1" style="position: absolute; left: 16.5%; top: 19.2%; z-index: 15;">
+        <div class="slide3-crest-box">
+          <img src="1000064958.png" alt="ตราโรงเรียนป่าไม้อุทิศ 4" />
+        </div>
+      </div>
+
+      <!-- Bottom-Left Twin Horizontal Ovals -->
+      <div class="anim-bottom d-2" style="position: absolute; left: 4.5%; top: 52.5%; z-index: 15;">
+        <div class="slide3-oval-frame">
+          <div class="slide3-oval-gap">
+            <div class="photo-frame-inner slide3-oval-box">
+              <img src="1000064959.png" alt="ภาพแข่งขันหุ่นยนต์บนเวที" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="anim-bottom d-3" style="position: absolute; left: 27.5%; top: 52.5%; z-index: 15;">
+        <div class="slide3-oval-frame">
+          <div class="slide3-oval-gap">
+            <div class="photo-frame-inner slide3-oval-box">
+              <img src="1000064962.png" alt="อาคารจันทร์ผา โรงเรียนป่าไม้อุทิศ 4" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: ประวัติการศึกษา -->
+      <div style="position: absolute; left: 50.0%; top: 20.5%; width: 46.5%; z-index: 20;">
+        <h2 class="section-big-title anim-right d-1 tw-target" data-text="ประวัติการศึกษา">ประวัติการศึกษา</h2>
+
+        <div style="margin-top: 2.0cqw; display: grid; grid-template-columns: 1.15fr 0.95fr; gap: 1.8cqw 1.6cqw;">
+          <!-- Item 1 -->
+          <div class="anim-right d-2">
+            <h3 class="col-heading tw-target" data-text="• ระดับมัธยมศึกษาตอนปลาย" style="font-size: 1.62cqw; margin-bottom: 0.45cqw;">• ระดับมัธยมศึกษาตอนปลาย</h3>
+            <div class="info-list" style="padding-left: 1.05cqw; line-height: 1.65;">
+              <p class="tw-target" data-text="โรงเรียนป่าไม้อุทิศ 4">โรงเรียนป่าไม้อุทิศ 4</p>
+              <p class="tw-target" data-text="สำเร็จการศึกษา : 2026">สำเร็จการศึกษา : 2026</p>
+              <p class="tw-target" data-text="เกรดเฉลี่ยสะสม : 3.93">เกรดเฉลี่ยสะสม : 3.93</p>
+            </div>
+          </div>
+
+          <!-- Item 2 -->
+          <div class="anim-right d-2">
+            <h3 class="col-heading tw-target" data-text="• ระดับประถมศึกษา" style="font-size: 1.62cqw; margin-bottom: 0.45cqw;">• ระดับประถมศึกษา</h3>
+            <div class="info-list" style="padding-left: 1.05cqw; line-height: 1.65;">
+              <p class="tw-target" data-text="โรงเรียนป่าไม้อุทิศ 4">โรงเรียนป่าไม้อุทิศ 4</p>
+              <p class="tw-target" data-text="สำเร็จการศึกษา : 2020">สำเร็จการศึกษา : 2020</p>
+            </div>
+          </div>
+
+          <!-- Item 3 -->
+          <div class="anim-right d-3">
+            <h3 class="col-heading tw-target" data-text="• ระดับมัธยมศึกษาตอนต้น" style="font-size: 1.62cqw; margin-bottom: 0.45cqw;">• ระดับมัธยมศึกษาตอนต้น</h3>
+            <div class="info-list" style="padding-left: 1.05cqw; line-height: 1.65;">
+              <p class="tw-target" data-text="โรงเรียนป่าไม้อุทิศ 4">โรงเรียนป่าไม้อุทิศ 4</p>
+              <p class="tw-target" data-text="สำเร็จการศึกษา : 2023">สำเร็จการศึกษา : 2023</p>
+              <p class="tw-target" data-text="เกรดเฉลี่ยสะสม : 3.86">เกรดเฉลี่ยสะสม : 3.86</p>
+            </div>
+          </div>
+
+          <!-- Item 4 -->
+          <div class="anim-right d-3">
+            <h3 class="col-heading tw-target" data-text="• ระดับอนุบาล" style="font-size: 1.62cqw; margin-bottom: 0.45cqw;">• ระดับอนุบาล</h3>
+            <div class="info-list" style="padding-left: 1.05cqw; line-height: 1.65;">
+              <p class="tw-target" data-text="โรงเรียนป่าไม้อุทิศ 4">โรงเรียนป่าไม้อุทิศ 4</p>
+              <p class="tw-target" data-text="สำเร็จการศึกษา : 2014">สำเร็จการศึกษา : 2014</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom-Center Buttons -->
+      <div class="anim-bottom d-4" style="position: absolute; left: 51.8%; bottom: 8.8%; display: flex; align-items: center; gap: 1.1cqw; z-index: 25;">
+        <button class="gradient-pill-btn tactile-btn" type="button" data-goto="4" style="padding: 0.62cqw 3.1cqw;">หน้าถัดไป</button>
+        <button class="play-circle-btn tactile-btn" type="button" data-goto="4" aria-label="ถัดไป">
+          <svg width="44%" height="44%" viewBox="0 0 24 24" fill="currentColor" style="margin-left: 0.14cqw;">
+            <polygon points="6,4 20,12 6,20"></polygon>
+          </svg>
+        </button>
+      </div>
+
+      <div class="footer-caption anim-bottom d-5" style="left: 9.8%;">นำเสนอเกี่ยวกับตัวผมเอง</div>
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">3</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 4 (หน้า 4 - ABOUT: ผลงานและเกียรติบัตร 1) ==================== -->
+    <section class="slide-page" id="page-4" data-page="4">
+      <!-- Top-Left Certificate -->
+      <div class="anim-left d-1" style="position: absolute; left: 8.3%; top: 20.8%; z-index: 15;">
+        <div class="slide4-cert-box">
+          <img src="1000064963.png" alt="เกียรติบัตรกระทรวงดิจิทัลเพื่อเศรษฐกิจและสังคม" />
+        </div>
+      </div>
+
+      <!-- Bottom-Left Competition Details -->
+      <div style="position: absolute; left: 3.8%; top: 54.4%; width: 45.8%; z-index: 20;">
+        <h3 class="col-heading anim-left d-2 tw-target" data-text="การแข่งขัน" style="text-align: center; font-size: 2.05cqw; margin-bottom: 0.5cqw;">การแข่งขัน</h3>
+        <p class="anim-left d-2" style="text-align: center; font-size: 1.38cqw; line-height: 1.55; color: #ffffff;">
+          <span class="tw-target" data-text="การแข่งขันหุ่นยนต์เยาวชน TO BE NUMBER ONE ชิงแชมป์ประเทศไทย">การแข่งขันหุ่นยนต์เยาวชน TO BE NUMBER ONE ชิงแชมป์ประเทศไทย</span><br />
+          <span class="tw-target" data-text="ได้รับรางวัล ">ได้รับรางวัล </span>
+          <span class="tw-target" data-text="ชนะเลิศ" style="color: #38bdf8; font-weight: 700;">ชนะเลิศ</span>
+          <span class="tw-target" data-text=" ถ้วยพระราชทาน"> ถ้วยพระราชทาน</span>
+        </p>
+
+        <p class="anim-bottom d-3 tw-target"
+           data-text="ถ้วยพระราชทานใบนี้คือเป้าหมายที่ผมตั้งใจไว้ตั้งแต่ก้าวแรกที่เข้าศึกษาในหลักสูตรวิศวกรรมซอฟต์แวร์ผ่านการทุ่มเทฝึกฝนอย่างหนักหน่วงและความมุ่งมั่นตลอดเส้นทางกว่าจะมาถึงจุดนี้ไม่ใช่เรื่องง่ายเลยแต่สิ่งที่ได้รับกลับมาไม่ใช่เพียงแค่รางวัลหากแต่เป็นประสบการณ์และบทเรียนอันล้ำค่าถ้วยรางวัลใบนี้จึงเป็นความภูมิใจสูงสุดในเส้นทางนี้ของผมครับ"
+           style="margin-top: 0.85cqw; padding-left: 1.4cqw; font-size: 1.18cqw; line-height: 1.62; color: #e9d5ff; font-weight: 300;">
+          ถ้วยพระราชทานใบนี้คือเป้าหมายที่ผมตั้งใจไว้ตั้งแต่ก้าวแรกที่เข้าศึกษาในหลักสูตรวิศวกรรมซอฟต์แวร์ผ่านการทุ่มเทฝึกฝนอย่างหนักหน่วงและความมุ่งมั่นตลอดเส้นทางกว่าจะมาถึงจุดนี้ไม่ใช่เรื่องง่ายเลยแต่สิ่งที่ได้รับกลับมาไม่ใช่เพียงแค่รางวัลหากแต่เป็นประสบการณ์และบทเรียนอันล้ำค่าถ้วยรางวัลใบนี้จึงเป็นความภูมิใจสูงสุดในเส้นทางนี้ของผมครับ
+        </p>
+      </div>
+
+      <!-- Top-Right Heading -->
+      <div style="position: absolute; left: 51.8%; top: 15.6%; z-index: 20;">
+        <h2 class="section-big-title anim-right d-1 tw-target" data-text="ผลงาน" style="font-size: 5.5cqw; line-height: 1.05;">ผลงาน</h2>
+        <h2 class="section-big-title anim-right d-2 tw-target" data-text="และเกียรติบัตร" style="font-size: 3.15cqw; padding-left: 10.2cqw; margin-top: 0.2cqw;">และเกียรติบัตร</h2>
+      </div>
+
+      <!-- Bottom-Right Framed Stage Photo -->
+      <div class="anim-zoom d-3" style="position: absolute; left: 52.8%; top: 42.3%; z-index: 15;">
+        <div class="slide4-stage-frame">
+          <div class="slide4-stage-gap">
+            <div class="photo-frame-inner slide4-stage-box">
+              <img src="1000064957.jpg" alt="รับถ้วยรางวัลพระราชทานบนเวที" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- White Pill CTA -->
+      <div class="anim-bottom d-4" style="position: absolute; left: 53.0%; bottom: 5.8%; z-index: 25;">
+        <div class="white-pill-cta" style="gap: 1.8cqw;">
+          <span class="white-pill-text">ออกเดินทางไปกันต่อ</span>
+          <button class="gradient-pill-btn tactile-btn" type="button" data-goto="5">หน้าถัดไป</button>
+        </div>
+      </div>
+
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">4</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 5 (หน้า 5 - ABOUT: ผลงานและเกียรติบัตร 2) ==================== -->
+    <section class="slide-page" id="page-5" data-page="5">
+      <!-- Top-Left Heading -->
+      <div style="position: absolute; left: 10.3%; top: 13.5%; z-index: 20;">
+        <h2 class="section-big-title anim-left d-1 tw-target" data-text="ผลงาน" style="font-size: 5.1cqw; line-height: 1.12;">ผลงาน</h2>
+        <h2 class="section-big-title anim-left d-2 tw-target" data-text="และ" style="font-size: 5.1cqw; line-height: 1.12;">และ</h2>
+        <h2 class="section-big-title anim-left d-3 tw-target" data-text="เกียรติบัตร" style="font-size: 5.1cqw; line-height: 1.12;">เกียรติบัตร</h2>
+      </div>
+
+      <!-- Bottom-Left Framed Golden NRCT Certificate -->
+      <div class="anim-bottom d-2" style="position: absolute; left: 13.3%; top: 58.8%; z-index: 15;">
+        <div class="slide5-cert-frame">
+          <div class="slide5-cert-gap">
+            <div class="photo-frame-inner slide5-cert-box">
+              <img src="1000065147.jpg" alt="เกียรติบัตรรองชนะเลิศอันดับ 2 วช." />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top-Right Pill-Left Trophy Photo -->
+      <div class="anim-right d-2" style="position: absolute; right: 0; top: 17.5%; z-index: 15;">
+        <div class="slide5-trophy-box">
+          <img src="1000027836.jpg" alt="รับถ้วยรางวัลรองชนะเลิศอันดับ 2 SMART TRANSPORTATION ROBOT" />
+        </div>
+      </div>
+
+      <!-- Bottom-Right Description -->
+      <div style="position: absolute; left: 48.2%; top: 61.5%; width: 47.5%; z-index: 20;">
+        <p class="anim-right d-3 tw-target"
+           data-text="ถ้วยรางวัลใบนี้เป็นอีกหนึ่งความภาคภูมิใจมากๆครับเพราะเป็นภารกิจที่ยากและท้าทายที่สุดในบรรดาการแข่งขันหุ่นยนต์อัตโนมัติที่เคยผ่านมากว่าจะได้มาต้องทุ่มเทแรงกายแรงใจและฝึกซ้อมอย่างหนักหน่วงแม้จะไม่ได้รางวัลชนะเลิศอันดับหนึ่งแต่สิ่งที่ได้รับกลับมาคือประสบการณ์อันล้ำค่ามากมายซึ่งจะเป็นแรงผลักดันให้ผมพัฒนาตนเองยิ่งๆ ขึ้นไปครับ"
+           style="font-size: 1.24cqw; line-height: 1.65; color: #f3e8ff; font-weight: 300;">
+          ถ้วยรางวัลใบนี้เป็นอีกหนึ่งความภาคภูมิใจมากๆครับเพราะเป็นภารกิจที่ยากและท้าทายที่สุดในบรรดาการแข่งขันหุ่นยนต์อัตโนมัติที่เคยผ่านมากว่าจะได้มาต้องทุ่มเทแรงกายแรงใจและฝึกซ้อมอย่างหนักหน่วงแม้จะไม่ได้รางวัลชนะเลิศอันดับหนึ่งแต่สิ่งที่ได้รับกลับมาคือประสบการณ์อันล้ำค่ามากมายซึ่งจะเป็นแรงผลักดันให้ผมพัฒนาตนเองยิ่งๆ ขึ้นไปครับ
+        </p>
+      </div>
+
+      <!-- White Pill CTA -->
+      <div class="anim-bottom d-4" style="position: absolute; left: 51.3%; bottom: 4.5%; z-index: 25;">
+        <div class="white-pill-cta" style="gap: 1.8cqw;">
+          <span class="white-pill-text">ออกเดินทางไปกันต่อ</span>
+          <button class="gradient-pill-btn tactile-btn" type="button" data-goto="6">หน้าถัดไป</button>
+        </div>
+      </div>
+
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">5</div></div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 6 (หน้า 6 - ABOUT: หน้าขอบคุณ) ==================== -->
+    <section class="slide-page" id="page-6" data-page="6">
+      <!-- Left Vertical Gradient Pillar + Giant F.HYPER BOT Emblem -->
+      <div class="slide6-pillar anim-top d-1"></div>
+      <div class="anim-zoom d-1" style="position: absolute; left: 1.8cqw; top: 8.4cqw; z-index: 15;">
+        <div class="slide6-emblem-box">
+          <img src="1000064960.png" alt="โลโก้ F.HYPER BOT" />
+        </div>
+      </div>
+
+      <!-- Right Column: ขอบคุณครับ -->
+      <div style="position: absolute; left: 49.6%; top: 32.2%; width: 44.5%; z-index: 20;">
+        <h2 class="section-big-title anim-right d-1 tw-target" data-text="ขอบคุณครับ" style="font-size: 5.5cqw;">ขอบคุณครับ</h2>
+
+        <p class="anim-right d-2 tw-target"
+           data-text="ขอขอบพระคุณเป็นอย่างสูง และเป็นเกียรติอย่างยิ่งที่ท่านได้สละเวลาอันมีค่ามารับชมเว็บไซต์ของผมมาจนถึงหน้าสุดท้ายขอขอบพระคุณในน้ำใจและความดีของท่าน ขอให้สุขภาพแข็งแรงไร้ทุกข์ภัยตลอดอนันตกาล"
+           style="margin-top: 1.45cqw; font-size: 1.28cqw; line-height: 1.68; color: #f3e8ff; font-weight: 300;">
+          ขอขอบพระคุณเป็นอย่างสูง และเป็นเกียรติอย่างยิ่งที่ท่านได้สละเวลาอันมีค่ามารับชมเว็บไซต์ของผมมาจนถึงหน้าสุดท้ายขอขอบพระคุณในน้ำใจและความดีของท่าน ขอให้สุขภาพแข็งแรงไร้ทุกข์ภัยตลอดอนันตกาล
+        </p>
+
+        <!-- White Pill CTA: นำเสนอโดย : ไฮเปอร์ บอท | สิ้นสุด -->
+        <div class="anim-bottom d-3" style="margin-top: 1.8cqw;">
+          <div class="white-pill-cta" style="gap: 3.6cqw;">
+            <span class="white-pill-text">นำเสนอโดย : ไฮเปอร์ บอท</span>
+            <button id="finish-btn" class="gradient-pill-btn tactile-btn" type="button" style="padding: 0.65cqw 3.2cqw;">สิ้นสุด</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-indicator anim-bottom d-5">
+        <span class="page-indicator-label">หน้า</span>
+        <div class="page-number-box"><div class="page-number-inner">6</div></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* ==================== WEB AUDIO API SOUND EFFECTS ENGINE ==================== */
+    const SoundFX = (() => {
+      let ctx = null;
+      let enabled = true;
+      let lastTickTime = 0;
+
+      function ensureContext() {
+        if (!enabled) return null;
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      return {
+        isEnabled() {
+          return enabled;
+        },
+        toggle() {
+          enabled = !enabled;
+          if (enabled) {
+            ensureContext();
+            this.playClick();
+          }
+          return enabled;
+        },
+        playHover() {
+          const audio = ensureContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(760, now);
+          osc.frequency.exponentialRampToValueAtTime(1080, now + 0.035);
+          gain.gain.setValueAtTime(0.025, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.035);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        },
+        playClick() {
+          const audio = ensureContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+
+          const osc1 = audio.createOscillator();
+          const gain1 = audio.createGain();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(520, now);
+          osc1.frequency.exponentialRampToValueAtTime(160, now + 0.065);
+          gain1.gain.setValueAtTime(0.14, now);
+          gain1.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+          osc1.connect(gain1);
+          gain1.connect(audio.destination);
+          osc1.start(now);
+          osc1.stop(now + 0.07);
+
+          const osc2 = audio.createOscillator();
+          const gain2 = audio.createGain();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(150, now);
+          osc2.frequency.exponentialRampToValueAtTime(55, now + 0.08);
+          gain2.gain.setValueAtTime(0.12, now);
+          gain2.gain.exponentialRampToValueAtTime(0.0001, now + 0.08);
+          osc2.connect(gain2);
+          gain2.connect(audio.destination);
+          osc2.start(now);
+          osc2.stop(now + 0.085);
+        },
+        playSlideWhoosh() {
+          const audio = ensureContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(210, now);
+          osc.frequency.exponentialRampToValueAtTime(490, now + 0.14);
+          gain.gain.setValueAtTime(0.055, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.15);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + 0.16);
+        },
+        playTypeTick() {
+          const audio = ensureContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+          if (now - lastTickTime < 0.032) return;
+          lastTickTime = now;
+
+          const osc = audio.createOscillator();
+          const gain = audio.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(1250 + Math.random() * 260, now);
+          gain.gain.setValueAtTime(0.014, now);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.018);
+          osc.connect(gain);
+          gain.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + 0.02);
+        },
+        playFinishChime() {
+          const audio = ensureContext();
+          if (!audio) return;
+          const now = audio.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, idx) => {
+            const osc = audio.createOscillator();
+            const gain = audio.createGain();
+            osc.type = 'triangle';
+            const t = now + idx * 0.075;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.09, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
+            osc.connect(gain);
+            gain.connect(audio.destination);
+            osc.start(t);
+            osc.stop(t + 0.36);
+          });
+        }
+      };
+    })();
+
+    /* ==================== SAFE TYPEWRITER ENGINE ==================== */
+    let activeTimers = [];
+
+    function clearTypewriterTimers() {
+      activeTimers.forEach((id) => clearTimeout(id));
+      activeTimers = [];
+    }
+
+    function runTypewriterForSlide(slideEl) {
+      clearTypewriterTimers();
+      const targets = slideEl.querySelectorAll('.tw-target');
+      let staggerDelay = 80;
+
+      targets.forEach((el) => {
+        const fullText = el.getAttribute('data-text') || '';
+        el.textContent = '';
+        el.classList.remove('tw-caret');
+
+        const len = fullText.length;
+        const charInterval = len > 80 ? 10 : len > 30 ? 13 : 16;
+
+        const startId = setTimeout(() => {
+          el.classList.add('tw-caret');
+          let index = 0;
+
+          function step() {
+            if (index <= len) {
+              el.textContent = fullText.slice(0, index);
+              if (index > 0 && fullText[index - 1] !== ' ') {
+                SoundFX.playTypeTick();
+              }
+              index++;
+              const nextId = setTimeout(step, charInterval);
+              activeTimers.push(nextId);
+            } else {
+              el.classList.remove('tw-caret');
+            }
+          }
+
+          step();
+        }, staggerDelay);
+
+        activeTimers.push(startId);
+        staggerDelay += Math.min(len * charInterval * 0.42, 340);
+      });
+    }
+
+    /* ==================== SLIDE NAVIGATION LOGIC ==================== */
+    let currentPage = 1;
+    const totalPages = 6;
+
+    const navBrandGroup = document.getElementById('nav-brand-group');
+    const navHomeBtn = document.getElementById('nav-home');
+    const navAboutBtn = document.getElementById('nav-about');
+    const navContactBtn = document.getElementById('nav-contact');
+
+    function updateNavbarState(pageNum) {
+      if (pageNum === 6) {
+        navBrandGroup.style.visibility = 'hidden';
+        navHomeBtn.style.visibility = 'hidden';
+      } else {
+        navBrandGroup.style.visibility = 'visible';
+        navHomeBtn.style.visibility = 'visible';
+      }
+
+      navHomeBtn.classList.toggle('active', pageNum === 1);
+      navContactBtn.classList.toggle('active', pageNum === 2);
+      navAboutBtn.classList.toggle('active', pageNum >= 3);
+    }
+
+    function goToPage(targetPage, playWhoosh = true) {
+      const next = Math.max(1, Math.min(totalPages, Number(targetPage)));
+      currentPage = next;
+
+      document.querySelectorAll('.slide-page').forEach((section) => {
+        const p = Number(section.getAttribute('data-page'));
+        if (p === next) {
+          section.classList.remove('active');
+          void section.offsetWidth;
+          section.classList.add('active');
+          runTypewriterForSlide(section);
+        } else {
+          section.classList.remove('active');
+        }
+      });
+
+      updateNavbarState(next);
+      if (playWhoosh) {
+        SoundFX.playSlideWhoosh();
+      }
+    }
+
+    /* ==================== TACTILE RIPPLE & INTERACTION BINDING ==================== */
+    function triggerButtonFeedback(btn, event) {
+      SoundFX.playClick();
+      btn.classList.add('is-pressed');
+      setTimeout(() => btn.classList.remove('is-pressed'), 160);
+
+      const rect = btn.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const clientX = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+      const clientY = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+
+      const ripple = document.createElement('span');
+      ripple.className = 'ripple-wave';
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${clientX - rect.left - size / 2}px`;
+      ripple.style.top = `${clientY - rect.top - size / 2}px`;
+      btn.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 550);
+    }
+
+    document.querySelectorAll('.tactile-btn').forEach((btn) => {
+      btn.addEventListener('mouseenter', () => SoundFX.playHover());
+      btn.addEventListener('click', (e) => triggerButtonFeedback(btn, e));
+    });
+
+    // Top Navbar Routes:
+    // Home -> Page 1
+    navHomeBtn.addEventListener('click', () => {
+      setTimeout(() => goToPage(1), 110);
+    });
+
+    // Contact -> Page 2
+    navContactBtn.addEventListener('click', () => {
+      setTimeout(() => goToPage(2), 110);
+    });
+
+    // About -> Page 3+ (if 1-2 go to 3; if 3->4, 4->5, 5->6, 6->3)
+    navAboutBtn.addEventListener('click', () => {
+      let targetAbout = 3;
+      if (currentPage >= 3 && currentPage < 6) {
+        targetAbout = currentPage + 1;
+      } else if (currentPage === 6) {
+        targetAbout = 3;
+      }
+      setTimeout(() => goToPage(targetAbout), 110);
+    });
+
+    // Slide CTA Buttons
+    document.querySelectorAll('[data-goto]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dest = Number(btn.getAttribute('data-goto'));
+        setTimeout(() => goToPage(dest), 120);
+      });
+    });
+
+    // Finish Button on Page 6 -> Chime + Return to Page 1
+    const finishBtn = document.getElementById('finish-btn');
+    if (finishBtn) {
+      finishBtn.addEventListener('click', () => {
+        SoundFX.playFinishChime();
+        setTimeout(() => goToPage(1, false), 420);
+      });
+    }
+
+    // Sound Toggle Button
+    const sfxToggleBtn = document.getElementById('sfx-toggle-btn');
+    const sfxStatusText = document.getElementById('sfx-status-text');
+    sfxToggleBtn.addEventListener('click', () => {
+      const isOn = SoundFX.toggle();
+      sfxStatusText.textContent = isOn ? 'SFX ON' : 'MUTED';
+    });
+
+    // Keyboard Arrow Support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') {
+        if (currentPage < totalPages) goToPage(currentPage + 1);
+      } else if (e.key === 'ArrowLeft') {
+        if (currentPage > 1) goToPage(currentPage - 1);
+      }
+    });
+
+    // Start Presentation on Load
+    window.addEventListener('load', () => {
+      goToPage(1, false);
+    });
+  </script>
+</body>
+</html>
